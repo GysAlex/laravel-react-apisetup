@@ -1,20 +1,22 @@
 import { createBrowserRouter, RouterProvider, useLocation } from 'react-router-dom'
 import './App.css'
 import { AuthRoutes } from './layouts/AuthRoutes'
+import { Home } from './pages/Home'
+import { Dashboard } from './pages/Dashboard'
 
 
 const routes = createBrowserRouter([
 	{
 		path: '',
-		element: <div>Bienvenu Boss</div>
+		element: <Home />
 	},
 	{
-		path: '/app',
+		path: '/dashboard',
 		element: <AuthRoutes />,
 		children: [
 			{
 				path: '',
-				element: <div>I'm the dashboard !</div>
+				element: <Dashboard />
 			}
 		]
 	}

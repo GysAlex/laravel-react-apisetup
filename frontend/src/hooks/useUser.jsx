@@ -15,7 +15,6 @@ export const UserProvider = ({ children }) => {
         setLoading(true)
         setError(null)
         try {
-            await axios.get('/sanctum/csrf-cookie'); // Obtient le cookie CSRF
             const response = await axios.get('/api/user', {
                 headers: {
                     'Accept': 'application/json',
